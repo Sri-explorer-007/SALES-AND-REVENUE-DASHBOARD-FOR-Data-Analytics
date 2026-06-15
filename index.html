@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales & Revenue Analysis Dashboard</title>
+    <meta name="description" content="A premium sales and revenue analysis dashboard with interactive charts and data import capabilities.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div id="app">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trending-up"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                    <span>Vantage</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-view="dashboard">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                    Dashboard
+                </a>
+                <a href="#" class="nav-item" data-view="reports">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    Reports
+                </a>
+                <a href="#" class="nav-item" data-view="products">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.27 6.96 8.73 5.04 8.73-5.04"/><path d="M12 22.08V12"/></svg>
+                    Products
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="theme-toggle" id="theme-toggle">
+                    <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    <svg id="sun-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                    <span>Dark Mode</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-title">
+                    <h1>Sales Overview</h1>
+                    <p class="subtitle">Track your revenue and performance metrics</p>
+                </div>
+                <div class="header-actions">
+                    <div class="file-upload">
+                        <label for="csv-upload" class="btn btn-secondary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                            Import Data
+                        </label>
+                        <input type="file" id="csv-upload" accept=".csv, .xlsx, .xls" hidden>
+                    </div>
+                </div>
+            </header>
+
+            <section class="kpi-grid">
+                <div class="card kpi-card" id="total-revenue-card">
+                    <div class="kpi-title">Total Revenue</div>
+                    <div class="kpi-value" id="total-revenue">$0.00</div>
+                    <div class="kpi-trend positive">+0% from last month</div>
+                </div>
+                <div class="card kpi-card" id="total-sales-card">
+                    <div class="kpi-title">Total Sales</div>
+                    <div class="kpi-value" id="total-sales">0</div>
+                    <div class="kpi-trend positive">+0% from last month</div>
+                </div>
+                <div class="card kpi-card" id="avg-order-value-card">
+                    <div class="kpi-title">Avg. Order Value</div>
+                    <div class="kpi-value" id="avg-order-value">$0.00</div>
+                    <div class="kpi-trend negative">-0% from last month</div>
+                </div>
+                <div class="card kpi-card" id="conversion-rate-card">
+                    <div class="kpi-title">Conversion Rate</div>
+                    <div class="kpi-value" id="conversion-rate">0.0%</div>
+                    <div class="kpi-trend positive">+0% from last month</div>
+                </div>
+            </section>
+
+            <section class="charts-grid">
+                <div class="card chart-card large">
+                    <div class="card-header">
+                        <h2>Revenue Trend</h2>
+                        <div class="chart-filters">
+                            <button class="filter-btn active" data-period="7d">7D</button>
+                            <button class="filter-btn" data-period="30d">30D</button>
+                            <button class="filter-btn" data-period="90d">90D</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="revenue-chart"></canvas>
+                    </div>
+                </div>
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <h2>Top Products</h2>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="products-chart"></canvas>
+                    </div>
+                </div>
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <h2>Sales by Region</h2>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="region-chart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section class="table-section">
+                <div class="card table-card">
+                    <div class="card-header">
+                        <h2>Recent Transactions</h2>
+                        <div class="search-box">
+                            <input type="text" id="transaction-search" placeholder="Search transactions...">
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table id="transactions-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Date</th>
+                                    <th>Customer</th>
+                                    <th>Product</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactions-body">
+                                <!-- Data will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script type="module" src="/main.js"></script>
+</body>
+</html>
